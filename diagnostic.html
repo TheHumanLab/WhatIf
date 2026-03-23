@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The What-Next Diagnostic — Intake Form — The Human Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f0ece4;
+    --cream-dark: #e8e3da;
+    --ink: #1c1a17;
+    --ink-light: #4a4540;
+    --ink-muted: #8a8178;
+    --gold: #a8843c;
+    --gold-light: #c9a96e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  .nav-brand::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* HERO HEADER */
+  .form-header {
+    padding: 140px 60px 64px;
+    border-bottom: 1px solid rgba(26,24,20,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .form-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.1;
+    max-width: 640px;
+    margin-bottom: 24px;
+  }
+
+  .form-title em {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .form-intro {
+    max-width: 560px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.85;
+    margin-bottom: 28px;
+  }
+
+  .form-meta {
+    display: flex;
+    gap: 28px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .form-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-meta span::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    position: fixed;
+    top: 65px;
+    left: 0; right: 0;
+    height: 2px;
+    background: rgba(26,24,20,0.07);
+    z-index: 99;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* MAIN LAYOUT */
+  .form-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 67px;
+    height: calc(100vh - 67px);
+    overflow-y: auto;
+    border-right: 1px solid rgba(26,24,20,0.1);
+    padding: 48px 32px;
+    background: var(--cream-dark);
+  }
+
+  .sidebar-title {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+
+  .sidebar-nav {
+    list-style: none;
+  }
+
+  .sidebar-nav li {
+    margin-bottom: 4px;
+  }
+
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 7px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s;
+    line-height: 1.4;
+  }
+
+  .sidebar-nav a .s-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 18px;
+  }
+
+  .sidebar-nav a:hover { color: var(--ink); }
+  .sidebar-nav a.active { color: var(--ink); font-weight: 400; }
+
+  /* FORM CONTENT */
+  .form-content {
+    padding: 64px 80px 80px;
+    max-width: 760px;
+  }
+
+  /* SECTION BLOCKS */
+  .form-section {
+    margin-bottom: 72px;
+    padding-bottom: 72px;
+    border-bottom: 1px solid rgba(26,24,20,0.1);
+  }
+
+  .form-section:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(22px, 2.5vw, 30px);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  /* QUESTIONS */
+  .question {
+    margin-bottom: 32px;
+  }
+
+  .question label {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .question .hint {
+    display: block;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(26,24,20,0.2);
+    padding: 10px 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.6;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="url"]:focus,
+  select:focus,
+  textarea:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  select {
+    cursor: pointer;
+    background: transparent;
+  }
+
+  select option { background: var(--cream); }
+
+  /* Radio / Checkbox groups */
+  .radio-group,
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-group label,
+  .check-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-light);
+    cursor: pointer;
+    margin-bottom: 0;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(26,24,20,0.3);
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  input[type="radio"] { border-radius: 50%; }
+
+  input[type="radio"]:checked,
+  input[type="checkbox"]:checked {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: var(--cream);
+    border-radius: 50%;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  /* Range slider */
+  .slider-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+
+  .slider-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 1px;
+    background: rgba(26,24,20,0.2);
+    outline: none;
+    border: none;
+    padding: 0;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Option set for path options */
+  .option-path {
+    border: 1px solid rgba(26,24,20,0.1);
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--cream-dark);
+  }
+
+  .option-path-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* SUBMIT */
+  .submit-area {
+    padding: 64px 0 80px;
+    text-align: center;
+  }
+
+  .submit-area p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    margin-bottom: 32px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 20px 56px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, gap 0.25s;
+  }
+
+  .btn-submit:hover {
+    background: var(--gold);
+    gap: 20px;
+  }
+
+  .submit-note {
+    display: block;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Success state */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 100px 60px;
+  }
+
+  .success-screen.visible { display: block; }
+
+  .success-screen h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .success-screen h2 em {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .success-screen p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .form-header { padding: 120px 24px 48px; }
+    .form-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .form-content { padding: 40px 24px 60px; }
+    .form-meta { flex-direction: column; gap: 10px; }
+    .submit-area { padding: 40px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">The Human Lab</div>
+  <span class="nav-label">Focus Architecture Intake</span>
+</nav>
+
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- HEADER -->
+<div class="form-header">
+  <div class="form-eyebrow">The Human Lab · Individual Series</div>
+  <h1 class="form-title">The What-Next<br><em>Diagnostic</em></h1>
+  <p class="form-intro">Answer honestly rather than strategically. This diagnostic works best when your answers reflect how things actually are, not how you think they should be.</p>
+  <div class="form-meta">
+    <span>Estimated 12–18 minutes</span>
+    <span>14 sections</span>
+    <span>Delivered in 3–5 working days</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="form-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <p class="sidebar-title">Sections</p>
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#s1"><span class="s-num">01</span> Current Situation</a></li>
+      <li><a href="#s2"><span class="s-num">02</span> Direction Confusion</a></li>
+      <li><a href="#s3"><span class="s-num">03</span> Option Landscape</a></li>
+      <li><a href="#s4"><span class="s-num">04</span> Energy Signals</a></li>
+      <li><a href="#s5"><span class="s-num">05</span> Pattern Recognition</a></li>
+      <li><a href="#s6"><span class="s-num">06</span> Distortion Factors</a></li>
+      <li><a href="#s7"><span class="s-num">07</span> Leverage Signals</a></li>
+      <li><a href="#s8"><span class="s-num">08</span> Friction Signals</a></li>
+      <li><a href="#s9"><span class="s-num">09</span> Focus Distribution</a></li>
+      <li><a href="#s10"><span class="s-num">10</span> Opportunity Signals</a></li>
+      <li><a href="#s11"><span class="s-num">11</span> Clarity Outcome</a></li>
+      <li><a href="#s12"><span class="s-num">12</span> Confidence Measure</a></li>
+      <li><a href="#s13"><span class="s-num">13</span> Decision Patterns</a></li>
+      <li><a href="#s14"><span class="s-num">14</span> Final Questions</a></li>
+    </ul>
+  </aside>
+
+  <!-- FORM -->
+  <main class="form-content">
+    <form id="diagnosticForm" action="https://formspree.io/f/myknrybg" method="POST">
+
+      <!-- SECTION 1 -->
+      <div class="form-section" id="s1">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Current Situation</h2>
+        </div>
+
+        <div class="question">
+          <label for="fullName">Full Name <span style="color:var(--gold)">*</span></label>
+          <input type="text" id="fullName" name="Full Name" required placeholder="Your full name">
+        </div>
+
+        <div class="question">
+          <label for="email">Email Address <span style="color:var(--gold)">*</span></label>
+          <input type="email" id="email" name="Email" required placeholder="you@example.com">
+        </div>
+
+        <div class="question">
+          <label for="linkedin">LinkedIn or Main Professional Profile</label>
+          <input type="url" id="linkedin" name="LinkedIn Profile" placeholder="https://linkedin.com/in/yourprofile">
+        </div>
+
+        <div class="question">
+          <label>Current professional situation <span style="color:var(--gold)">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="Professional Situation" value="Employee" required> Employee</label>
+            <label><input type="radio" name="Professional Situation" value="Founder"> Founder</label>
+            <label><input type="radio" name="Professional Situation" value="Consultant"> Consultant</label>
+            <label><input type="radio" name="Professional Situation" value="Between roles"> Between roles</label>
+            <label><input type="radio" name="Professional Situation" value="Exploring options"> Exploring options</label>
+            <label><input type="radio" name="Professional Situation" value="Other"> Other</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>Current phase <span style="color:var(--gold)">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="Current Phase" value="Growth phase" required> Growth phase</label>
+            <label><input type="radio" name="Current Phase" value="Transition phase"> Transition phase</label>
+            <label><input type="radio" name="Current Phase" value="Stuck phase"> Stuck phase</label>
+            <label><input type="radio" name="Current Phase" value="Exploration phase"> Exploration phase</label>
+            <label><input type="radio" name="Current Phase" value="Recovery phase"> Recovery phase</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label for="currentSituation">Briefly describe your current professional situation <span style="color:var(--gold)">*</span></label>
+          <textarea id="currentSituation" name="Current Professional Situation" required placeholder="What is your current role, context, and where you are right now professionally..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="form-section" id="s2">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Direction Confusion</h2>
+        </div>
+
+        <div class="question">
+          <label for="unclear">What feels most unclear about your current direction?</label>
+          <textarea id="unclear" name="What feels most unclear" placeholder="Be specific — what is the fog actually about?"></textarea>
+        </div>
+
+        <div class="question">
+          <label for="postponed">What decision have you been postponing?</label>
+          <textarea id="postponed" name="Decision being postponed" placeholder="The decision you keep circling but not making..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="obvious">What feels like it should be obvious but isn't?</label>
+          <textarea id="obvious" name="What should be obvious but isnt" placeholder="Something others seem to see clearly but you can't..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="pulled">Where do you feel pulled in multiple directions?</label>
+          <textarea id="pulled" name="Where pulled in multiple directions" placeholder="Describe the tension — what are the competing pulls?"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="form-section" id="s3">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Option Landscape</h2>
+        </div>
+
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:32px;font-weight:300;">List up to five paths you are currently considering. For each one, describe the appeal and what concerns you.</p>
+
+        <div class="option-path">
+          <span class="option-path-label">Option 01</span>
+          <div class="question">
+            <label for="opt1">Path description</label>
+            <input type="text" id="opt1" name="Option 1 - Path" placeholder="What is this option?">
+          </div>
+          <div class="question">
+            <label for="opt1appeal">Why does this appeal to you?</label>
+            <textarea id="opt1appeal" name="Option 1 - Appeal" style="min-height:72px" placeholder="What draws you to it?"></textarea>
+          </div>
+          <div class="question" style="margin-bottom:0">
+            <label for="opt1concern">What concerns you about it?</label>
+            <textarea id="opt1concern" name="Option 1 - Concern" style="min-height:72px" placeholder="What gives you pause?"></textarea>
+          </div>
+        </div>
+
+        <div class="option-path">
+          <span class="option-path-label">Option 02</span>
+          <div class="question">
+            <label>Path description</label>
+            <input type="text" name="Option 2 - Path" placeholder="What is this option?">
+          </div>
+          <div class="question">
+            <label>Why does this appeal to you?</label>
+            <textarea name="Option 2 - Appeal" style="min-height:72px" placeholder="What draws you to it?"></textarea>
+          </div>
+          <div class="question" style="margin-bottom:0">
+            <label>What concerns you about it?</label>
+            <textarea name="Option 2 - Concern" style="min-height:72px" placeholder="What gives you pause?"></textarea>
+          </div>
+        </div>
+
+        <div class="option-path">
+          <span class="option-path-label">Option 03 <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:10px;color:var(--ink-muted)">(optional)</span></span>
+          <div class="question">
+            <label>Path description</label>
+            <input type="text" name="Option 3 - Path" placeholder="What is this option?">
+          </div>
+          <div class="question">
+            <label>Why does this appeal to you?</label>
+            <textarea name="Option 3 - Appeal" style="min-height:72px"></textarea>
+          </div>
+          <div class="question" style="margin-bottom:0">
+            <label>What concerns you about it?</label>
+            <textarea name="Option 3 - Concern" style="min-height:72px"></textarea>
+          </div>
+        </div>
+
+        <details style="margin-top:16px">
+          <summary style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);cursor:pointer;padding:12px 0;border-top:1px solid rgba(26,24,20,0.1)">+ Add options 4 &amp; 5</summary>
+          <div style="margin-top:20px">
+            <div class="option-path">
+              <span class="option-path-label">Option 04</span>
+              <div class="question"><label>Path description</label><input type="text" name="Option 4 - Path"></div>
+              <div class="question"><label>Appeal</label><textarea name="Option 4 - Appeal" style="min-height:72px"></textarea></div>
+              <div class="question" style="margin-bottom:0"><label>Concern</label><textarea name="Option 4 - Concern" style="min-height:72px"></textarea></div>
+            </div>
+            <div class="option-path">
+              <span class="option-path-label">Option 05</span>
+              <div class="question"><label>Path description</label><input type="text" name="Option 5 - Path"></div>
+              <div class="question"><label>Appeal</label><textarea name="Option 5 - Appeal" style="min-height:72px"></textarea></div>
+              <div class="question" style="margin-bottom:0"><label>Concern</label><textarea name="Option 5 - Concern" style="min-height:72px"></textarea></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div class="form-section" id="s4">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Energy Signals</h2>
+        </div>
+
+        <div class="question">
+          <label for="energyGive">What type of work gives you energy even when it is difficult?</label>
+          <textarea id="energyGive" name="Work that gives energy" placeholder="The kind of work that is hard but still feels worth it..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="energyDrain">What type of work drains you even when you succeed?</label>
+          <textarea id="energyDrain" name="Work that drains energy" placeholder="The kind of work you do well but hate doing..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="sharpWhen">When do you feel most mentally sharp?</label>
+          <textarea id="sharpWhen" name="When most mentally sharp" placeholder="Context, time of day, type of task, environment..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="disengageWhen">When do you feel most disengaged?</label>
+          <textarea id="disengageWhen" name="When most disengaged" placeholder="What contexts or tasks switch you off?"></textarea>
+        </div>
+
+        <div class="question">
+          <label for="naturalProblems">What kind of problems do you naturally move toward?</label>
+          <textarea id="naturalProblems" name="Problems naturally moved toward" placeholder="The type of challenge you find yourself drawn to without being asked..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="form-section" id="s5">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Pattern Recognition</h2>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:32px;font-weight:300;font-style:italic;">Looking back over the past 2–3 years:</p>
+
+        <div class="question">
+          <label for="mostProgress">Where have you made the most progress?</label>
+          <textarea id="mostProgress" name="Where most progress made" placeholder="Areas where things genuinely moved forward..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="stalled">Where have you repeatedly stalled?</label>
+          <textarea id="stalled" name="Where repeatedly stalled" placeholder="Areas that keep getting stuck despite effort..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="finish">What types of projects do you consistently finish?</label>
+          <textarea id="finish" name="Projects consistently finished" placeholder="The kind of work you always seem to complete..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="abandon">What types of projects do you tend to abandon?</label>
+          <textarea id="abandon" name="Projects tended to abandon" placeholder="The kind of work that loses momentum..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="behavPatterns">What patterns do you notice in your own behaviour?</label>
+          <textarea id="behavPatterns" name="Patterns noticed in own behaviour" placeholder="Recurring themes, tendencies, or responses you recognise in yourself..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <div class="form-section" id="s6">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Distortion Factors</h2>
+        </div>
+
+        <div class="question">
+          <label>What external pressures are currently influencing your decisions?</label>
+          <span class="hint">Select all that apply</span>
+          <div class="check-group">
+            <label><input type="checkbox" name="External Pressures" value="Financial / money"> Financial / money</label>
+            <label><input type="checkbox" name="External Pressures" value="Others' expectations"> Others' expectations</label>
+            <label><input type="checkbox" name="External Pressures" value="Status or reputation"> Status or reputation</label>
+            <label><input type="checkbox" name="External Pressures" value="Security / stability"> Security / stability</label>
+            <label><input type="checkbox" name="External Pressures" value="Fear of failure"> Fear of failure</label>
+            <label><input type="checkbox" name="External Pressures" value="Fear of change"> Fear of change</label>
+            <label><input type="checkbox" name="External Pressures" value="Time pressure"> Time pressure</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label for="pressureDetail">Describe the pressures in your own words</label>
+          <textarea id="pressureDetail" name="External pressures - detail" placeholder="Any additional context on the pressures shaping your thinking..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="afraidLose">What are you afraid of losing if you choose incorrectly?</label>
+          <textarea id="afraidLose" name="Afraid of losing" placeholder="Income, identity, relationships, time, respect..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="shouldWant">What do you feel you should want but don't actually want?</label>
+          <textarea id="shouldWant" name="Should want but dont" placeholder="Things others expect you to pursue or value that don't actually resonate..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="notNatural">Where do you feel pressure to follow a path that doesn't feel natural?</label>
+          <textarea id="notNatural" name="Pressure to follow unnatural path" placeholder="Areas where you feel like you're performing someone else's script..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <div class="form-section" id="s7">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title">Leverage Signals</h2>
+        </div>
+
+        <div class="question">
+          <label for="recognisedFor">What do people consistently recognise you for?</label>
+          <textarea id="recognisedFor" name="Consistently recognised for" placeholder="What compliments, observations, or feedback do you hear repeatedly?"></textarea>
+        </div>
+
+        <div class="question">
+          <label for="othersSay">What do others say you should focus on?</label>
+          <textarea id="othersSay" name="Others say should focus on" placeholder="Advice or suggestions that keep coming from people around you..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="fasterThanAvg">Where do you seem to produce results faster than average?</label>
+          <textarea id="fasterThanAvg" name="Results faster than average" placeholder="Areas where things come more easily or quickly for you than for others..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="easierForYou">What seems easier for you than for others?</label>
+          <textarea id="easierForYou" name="Easier for you than others" placeholder="Skills or abilities you may take for granted..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="underUsed">What strengths do you think you may be under-using?</label>
+          <textarea id="underUsed" name="Underused strengths" placeholder="Capabilities that exist but aren't currently deployed..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 8 -->
+      <div class="form-section" id="s8">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title">Friction Signals</h2>
+        </div>
+
+        <div class="question">
+          <label for="harderThanShould">What currently feels harder than it should?</label>
+          <textarea id="harderThanShould" name="Harder than it should be" placeholder="Tasks or situations with disproportionate difficulty..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="unnecessary">Where do you feel unnecessary complexity?</label>
+          <textarea id="unnecessary" name="Unnecessary complexity" placeholder="Where things feel more complicated than they need to be..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="forced">What feels forced rather than natural?</label>
+          <textarea id="forced" name="What feels forced" placeholder="Areas where you're pushing against the grain..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="resistance">Where do you feel resistance before starting something?</label>
+          <textarea id="resistance" name="Where feel resistance before starting" placeholder="The tasks or decisions you avoid beginning..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="effortLess">What keeps requiring effort but produces little progress?</label>
+          <textarea id="effortLess" name="Effort without progress" placeholder="High input, low output areas..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 9 -->
+      <div class="form-section" id="s9">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title">Focus Distribution</h2>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:32px;font-weight:300;font-style:italic;">Estimate where your time and attention currently goes. Approximate percentages are fine — they don't need to add to 100.</p>
+
+        <div class="question">
+          <label for="timeWork">Current work / core responsibilities</label>
+          <input type="text" id="timeWork" name="Time: Current work %" placeholder="e.g. 50%">
+        </div>
+        <div class="question">
+          <label for="timeLearning">Learning</label>
+          <input type="text" id="timeLearning" name="Time: Learning %" placeholder="e.g. 10%">
+        </div>
+        <div class="question">
+          <label for="timePlanning">Planning</label>
+          <input type="text" id="timePlanning" name="Time: Planning %" placeholder="e.g. 15%">
+        </div>
+        <div class="question">
+          <label for="timeExploring">Exploring ideas</label>
+          <input type="text" id="timeExploring" name="Time: Exploring ideas %" placeholder="e.g. 10%">
+        </div>
+        <div class="question">
+          <label for="timeAdmin">Administrative tasks</label>
+          <input type="text" id="timeAdmin" name="Time: Admin %" placeholder="e.g. 10%">
+        </div>
+        <div class="question">
+          <label for="timeAvoidance">Avoidance or distraction behaviour</label>
+          <input type="text" id="timeAvoidance" name="Time: Avoidance %" placeholder="e.g. 5%">
+        </div>
+
+        <div class="question">
+          <label for="tooMuchAttention">What do you think is taking more attention than it deserves?</label>
+          <textarea id="tooMuchAttention" name="Taking more attention than deserved" placeholder="What are you over-investing in relative to its actual value?"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 10 -->
+      <div class="form-section" id="s10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title">Opportunity Signals</h2>
+        </div>
+
+        <div class="question">
+          <label for="noStopping">If nothing was stopping you, what direction would you explore?</label>
+          <textarea id="noStopping" name="Direction if nothing stopping you" placeholder="Without constraints, fear, or obligation..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="returningIdea">What idea keeps returning even when you try to ignore it?</label>
+          <textarea id="returningIdea" name="Idea that keeps returning" placeholder="The persistent thought you keep dismissing but it keeps coming back..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="interestingRisky">What opportunity feels interesting but risky?</label>
+          <textarea id="interestingRisky" name="Interesting but risky opportunity" placeholder="Something you're drawn to but hesitant about..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="curiousNow">What do you feel curious about right now?</label>
+          <textarea id="curiousNow" name="Currently curious about" placeholder="Topics, areas, or possibilities you keep thinking about..."></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 11 -->
+      <div class="form-section" id="s11">
+        <div class="section-header">
+          <span class="section-num">11</span>
+          <h2 class="section-title">Clarity Outcome</h2>
+        </div>
+
+        <div class="question">
+          <label for="wantClarity">If this diagnostic worked perfectly, what would you want clarity on?</label>
+          <textarea id="wantClarity" name="What clarity is wanted" placeholder="What would a perfect outcome for this diagnostic look like?"></textarea>
+        </div>
+
+        <div class="question">
+          <label for="mostWanted">What question do you most want answered?</label>
+          <textarea id="mostWanted" name="Most wanted question answered" placeholder="The single thing you most need to know..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="valuable">What would make this report valuable for you?</label>
+          <textarea id="valuable" name="What would make report valuable" placeholder="What does a useful, valuable outcome look like from your perspective?"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 12 -->
+      <div class="form-section" id="s12">
+        <div class="section-header">
+          <span class="section-num">12</span>
+          <h2 class="section-title">Confidence Measure</h2>
+        </div>
+
+        <div class="question">
+          <label>How clear do you currently feel about your direction?</label>
+          <div class="slider-wrap">
+            <div class="slider-value" id="clarityVal">5</div>
+            <input type="range" min="1" max="10" value="5" name="Direction Clarity (1-10)" id="claritySlider">
+            <div class="slider-labels"><span>1 — No clarity</span><span>10 — Very clear</span></div>
+          </div>
+        </div>
+
+        <div class="question" style="margin-top:40px">
+          <label>How confident do you feel about your decision making right now?</label>
+          <div class="slider-wrap">
+            <div class="slider-value" id="confidenceVal">5</div>
+            <input type="range" min="1" max="10" value="5" name="Decision Confidence (1-10)" id="confidenceSlider">
+            <div class="slider-labels"><span>1 — Not confident</span><span>10 — Very confident</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 13 -->
+      <div class="form-section" id="s13">
+        <div class="section-header">
+          <span class="section-num">13</span>
+          <h2 class="section-title">Decision Patterns</h2>
+        </div>
+
+        <div class="question">
+          <label>How do you usually make important decisions?</label>
+          <div class="check-group">
+            <label><input type="checkbox" name="Decision Style" value="Fast"> Fast</label>
+            <label><input type="checkbox" name="Decision Style" value="Slow and deliberate"> Slow and deliberate</label>
+            <label><input type="checkbox" name="Decision Style" value="Research heavy"> Research heavy</label>
+            <label><input type="checkbox" name="Decision Style" value="Intuitive"> Intuitive</label>
+            <label><input type="checkbox" name="Decision Style" value="Avoidance"> Avoidance</label>
+            <label><input type="checkbox" name="Decision Style" value="Combination of approaches"> Combination of approaches</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label for="overthink">Do you tend to overthink decisions or decide quickly?</label>
+          <textarea id="overthink" name="Overthink or decide quickly" placeholder="How does your decision-making process usually feel to you?"></textarea>
+        </div>
+
+        <div class="question">
+          <label for="trustJudgement">Do you trust your judgement or second-guess it?</label>
+          <textarea id="trustJudgement" name="Trust judgement or second-guess" placeholder="How do you typically relate to your own instincts?"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 14 -->
+      <div class="form-section" id="s14">
+        <div class="section-header">
+          <span class="section-num">14</span>
+          <h2 class="section-title">Final Human Lab Questions</h2>
+        </div>
+
+        <div class="question">
+          <label for="trustedJudgement">If you trusted your own judgement completely, what would you do next?</label>
+          <textarea id="trustedJudgement" name="If trusted judgement completely" placeholder="Without doubt, hesitation, or external noise..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="avoiding">What decision are you currently avoiding?</label>
+          <textarea id="avoiding" name="Decision currently avoiding" placeholder="The one you know you need to make but keep putting off..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="alreadyKnow">What do you think you may already know but are not acting on?</label>
+          <textarea id="alreadyKnow" name="Know but not acting on" placeholder="The truth you're aware of but haven't committed to yet..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="clarifyOne">If I could only clarify one thing for you, what should it be?</label>
+          <textarea id="clarifyOne" name="One thing to clarify" placeholder="The single most important thing you need this diagnostic to answer..."></textarea>
+        </div>
+
+        <div class="question">
+          <label for="anythingElse">Is there anything else important I should understand about your situation?</label>
+          <textarea id="anythingElse" name="Anything else important" placeholder="Any context, nuance, or information that would help the analysis..."></textarea>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-area">
+        <p>Your responses are sent securely and used only to produce your personalised What-Next Report. Delivered within 3–5 working days.</p>
+        <button type="submit" class="btn-submit">Submit Diagnostic <span>→</span></button>
+        <span class="submit-note">$127 · Fixed price · The Human Lab</span>
+      </div>
+
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);margin-bottom:24px;">✓</div>
+      <h2>Diagnostic <em>received.</em></h2>
+      <p style="margin-top:20px">Your intake has been submitted. Your personalised What-Next Report will be delivered to your email within 3–5 working days.</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--ink-muted)">The Human Lab · Structural Intelligence Diagnostics</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Sliders
+  const claritySlider = document.getElementById('claritySlider');
+  const clarityVal = document.getElementById('clarityVal');
+  claritySlider.addEventListener('input', () => clarityVal.textContent = claritySlider.value);
+
+  const confidenceSlider = document.getElementById('confidenceSlider');
+  const confidenceVal = document.getElementById('confidenceVal');
+  confidenceSlider.addEventListener('input', () => confidenceVal.textContent = confidenceSlider.value);
+
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+
+  // Sidebar active state
+  const sections = document.querySelectorAll('.form-section');
+  const sideLinks = document.querySelectorAll('.sidebar-nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sideLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Form submit — show success screen
+  const form = document.getElementById('diagnosticForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('successScreen').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Submit Diagnostic →';
+        btn.disabled = false;
+        alert('There was a problem submitting. Please try again.');
+      }
+    } catch (err) {
+      btn.textContent = 'Submit Diagnostic →';
+      btn.disabled = false;
+      alert('There was a problem submitting. Please try again.');
+    }
+  });
+</script>
+</body>
+</html>
